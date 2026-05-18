@@ -4,5 +4,5 @@ Description=A custom boot animation inspired by the Alien franchise
 ModuleName=script
 
 [script]
-ImageDir=/usr/share/plymouth/themes/wy-plymouth-theme
-ScriptFile=/usr/share/plymouth/themes/wy-plymouth-theme/wy-theme.script
+ImageDir=/usr/share/plymouth/themes/wy-theme
+ScriptFile=/usr/share/plymouth/themes/wy-theme/wy-theme.script
