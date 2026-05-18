@@ -1,0 +1,50 @@
+// 1. Initialize variables
+total_frames = 200;
+animation = [];
+
+// 2. Load the images into an array
+for (i = 1; i < total_frames; i++) {
+    img_num = i;
+
+    // Pad the number with leading zeros to match 'wy001.png' format
+    if (img_num < 10) {
+        index_str = "00" + img_num;
+    } else if (img_num < 100) {
+        index_str = "0" + img_num;
+    } else {
+        index_str = img_num;
+    }
+
+    // Load the image into the array (Array index starts at 0, image starts at 1)
+    animation[i] = Image("wy" + index_str + ".png");
+}
+
+// 3. Create the Sprite and center it on the screen
+animation_sprite = Sprite();
+
+// Get screen dimensions
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+
+// Center the sprite using the dimensions of the first frame
+sprite_x = (screen_width / 2) - (animation[0].GetWidth() / 2);
+sprite_y = (screen_height / 2) - (animation[0].GetHeight() / 2);
+
+animation_sprite.SetX(sprite_x);
+animation_sprite.SetY(sprite_y);
+
+// 4. Define the animation loop
+frame_index = 0;
+
+fun refresh_callback () {
+    // Set the current frame
+    animation_sprite.SetImage(animation[frame_index]);
+
+    // Increment frame, but stop at the last frame (total_frames - 1)
+    if (frame_index < total_frames - 1) {
+        frame_index++;
+    }
+}
+
+// 5. Hook the refresh function into Plymouth's render loop
+Plymouth.SetRefreshFunction(refresh_callback);
