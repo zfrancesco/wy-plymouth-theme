@@ -3,8 +3,8 @@ total_frames = 200;
 animation = [];
 
 // 2. Load the images into an array
-for (i = 1; i < total_frames; i++) {
-    img_num = i;
+for (i = 0; i < total_frames; i++) {
+    img_num = i + 1;
 
     // Pad the number with leading zeros to match 'wy001.png' format
     if (img_num < 10) {
